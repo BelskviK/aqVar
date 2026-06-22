@@ -1,10 +1,1575 @@
-<html lang="en">
+<!doctype html>
+<html lang="ka">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>AQ VAR — ეკომეგობრული QR საკიდი თქვენი ძაღლისთვის</title>
+    <meta
+      name="description"
+      content="AQ VAR — ხის, ეკომეგობრული QR საკიდი ძაღლებისთვის. დასკანერეთ და მიიღეთ ინფორმაცია წამებში."
+    />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;500;600;700;900&family=Noto+Sans+Georgian:wght@300;400;500;600;700&display=swap");
+
+      :root {
+        --paper: #f4eee1;
+        --paper-warm: #ede3d0;
+        --ink: #352318;
+        --ink-soft: #5b4a3c;
+        --clay: #c8743f;
+        --clay-deep: #a85b2d;
+        --sage: #5c7a5c;
+        --sage-deep: #445e44;
+        --near-black: #1c1714;
+        --line: rgba(53, 35, 24, 0.14);
+        --radius-tag: 28px;
+        --serif: "Noto Serif Georgian", serif;
+        --sans: "Noto Sans Georgian", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* subtle wood-grain texture overlay */
+      .grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.05;
+        mix-blend-mode: multiply;
+        background-image:
+          repeating-linear-gradient(
+            95deg,
+            transparent 0px,
+            transparent 2px,
+            var(--ink) 2px,
+            transparent 4px
+          ),
+          repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 60px,
+            var(--ink) 60px,
+            transparent 62px
+          );
+      }
+
+      /* ---------- HEADER ---------- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(244, 238, 225, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 28px;
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand img {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--clay);
+      }
+      .brand-name {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: 1.25rem;
+        letter-spacing: 0.02em;
+        color: var(--ink);
+      }
+      .brand-name span {
+        color: var(--clay);
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+      .nav-links a {
+        position: relative;
+        padding: 4px 0;
+        color: var(--ink-soft);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--clay-deep);
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 0;
+        height: 2px;
+        background: var(--clay);
+        transition: width 0.25s;
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+      .nav-cta {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        border: 1px solid var(--ink);
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--clay-deep);
+        border-color: var(--clay-deep);
+        transform: translateY(-1px);
+      }
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.6rem;
+        color: var(--ink);
+      }
+
+      @media (max-width: 760px) {
+        .nav-links {
+          display: none;
+        }
+        .menu-toggle {
+          display: block;
+        }
+        .nav-links.open {
+          display: flex;
+          flex-direction: column;
+          position: absolute;
+          top: 78px;
+          left: 0;
+          right: 0;
+          background: var(--paper);
+          padding: 20px 28px;
+          gap: 18px;
+          border-bottom: 1px solid var(--line);
+        }
+      }
+
+      /* ---------- HERO ---------- */
+      .hero {
+        position: relative;
+        padding: 90px 0 80px;
+        overflow: hidden;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--sage-deep);
+        margin-bottom: 22px;
+      }
+      .eyebrow::before {
+        content: "●";
+        color: var(--sage);
+        font-size: 0.6rem;
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+        line-height: 1.12;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+        margin-bottom: 22px;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--clay-deep);
+        background: linear-gradient(
+          180deg,
+          transparent 62%,
+          rgba(200, 116, 63, 0.22) 62%
+        );
+      }
+
+      .hero-sub {
+        font-size: 1.12rem;
+        color: var(--ink-soft);
+        max-width: 480px;
+        margin-bottom: 34px;
+      }
+
+      .hero-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 38px;
+      }
+      .feat-chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--paper-warm);
+        border: 1px solid var(--line);
+        padding: 9px 16px;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .feat-chip .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--sage);
+      }
+
+      .hero-ctas {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--clay);
+        color: #fff;
+        padding: 15px 30px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          background 0.2s;
+        box-shadow: 0 8px 22px rgba(200, 116, 63, 0.32);
+      }
+      .btn-primary:hover {
+        background: var(--clay-deep);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(168, 91, 45, 0.4);
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--ink);
+        padding: 15px 28px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 1rem;
+        border: 1.5px solid var(--ink);
+        transition:
+          background 0.2s,
+          color 0.2s,
+          transform 0.2s;
+      }
+      .btn-secondary:hover {
+        background: var(--ink);
+        color: var(--paper);
+        transform: translateY(-2px);
+      }
+
+      /* ---------- THE TAG (signature interactive element) ---------- */
+      .tag-stage {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective: 1200px;
+      }
+      .tag-rope {
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        height: 70px;
+        background: repeating-linear-gradient(
+          0deg,
+          var(--ink-soft) 0 6px,
+          transparent 6px 11px
+        );
+        opacity: 0.5;
+        z-index: 0;
+      }
+      .tag {
+        position: relative;
+        width: 280px;
+        height: 280px;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1);
+        border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%;
+      }
+      .tag.flipped {
+        transform: rotateY(180deg);
+      }
+      .tag-face {
+        position: absolute;
+        inset: 0;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: inherit;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 22px 50px rgba(53, 35, 24, 0.28),
+          inset 0 2px 0 rgba(255, 255, 255, 0.15);
+      }
+      .tag-back {
+        visibility: hidden;
+      }
+      .tag.flipped .tag-back {
+        visibility: visible;
+      }
+      .tag:not(.flipped) .tag-front {
+        visibility: visible;
+      }
+      .tag-front {
+        background:
+          radial-gradient(
+            circle at 30% 25%,
+            rgba(255, 255, 255, 0.18),
+            transparent 45%
+          ),
+          linear-gradient(155deg, #b97a45, #8e5328 70%);
+        border: 6px solid #6f3f1f;
+      }
+      .tag-hole {
+        position: absolute;
+        top: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 4px solid #6f3f1f;
+      }
+      .tag-qr {
+        width: 128px;
+        height: 128px;
+        background: #fdf8ef;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        margin-top: 6px;
+      }
+      .tag-qr svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .tag-label {
+        margin-top: 12px;
+        color: #fff5e9;
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+      }
+      .tag-hint {
+        margin-top: 4px;
+        color: rgba(255, 245, 233, 0.75);
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+      .tag-back {
+        background: linear-gradient(155deg, #fdf8ef, #f1e6d2);
+        border: 6px solid #6f3f1f;
+        transform: rotateY(180deg);
+        padding: 22px;
+        text-align: left;
+        justify-content: flex-start;
+      }
+      .tag-back-row {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        font-size: 0.78rem;
+        padding: 5px 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .tag-back-row b {
+        color: var(--clay-deep);
+        font-weight: 700;
+      }
+      .tag-back-title {
+        font-family: var(--serif);
+        font-weight: 700;
+        color: var(--ink);
+        font-size: 1.05rem;
+        margin-bottom: 10px;
+        align-self: flex-start;
+      }
+
+      .tag-caption {
+        text-align: center;
+        margin-top: 22px;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        font-style: italic;
+      }
+
+      /* ---------- MOTTO BAND ---------- */
+      .motto {
+        background: var(--near-black);
+        color: var(--paper);
+        padding: 46px 0;
+        text-align: center;
+        position: relative;
+      }
+      .motto p {
+        font-family: var(--serif);
+        font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+        font-weight: 600;
+        max-width: 760px;
+        margin: 0 auto;
+        line-height: 1.4;
+      }
+      .motto p .glow {
+        color: var(--clay);
+      }
+
+      /* ---------- HOW IT WORKS ---------- */
+      section {
+        padding: 90px 0;
+      }
+      .section-head {
+        max-width: 600px;
+        margin-bottom: 54px;
+      }
+      .section-head .eyebrow {
+        color: var(--clay-deep);
+      }
+      .section-head .eyebrow::before {
+        color: var(--clay);
+      }
+      h2 {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+        color: var(--ink);
+        line-height: 1.2;
+      }
+      .section-head p {
+        color: var(--ink-soft);
+        margin-top: 14px;
+        font-size: 1.05rem;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+      .step {
+        background: var(--paper-warm);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-tag);
+        padding: 36px 30px;
+        position: relative;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .step:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 32px rgba(53, 35, 24, 0.1);
+      }
+      .step-tag-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--clay);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        color: #fff;
+        font-size: 1.3rem;
+      }
+      .step h3 {
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+        color: var(--ink);
+      }
+      .step p {
+        color: var(--ink-soft);
+        font-size: 0.96rem;
+      }
+
+      @media (max-width: 860px) {
+        .steps {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ---------- GALLERY ---------- */
+      .gallery-band {
+        background: var(--paper-warm);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 18px;
+        height: 520px;
+      }
+      .gallery-grid .g1 {
+        grid-row: 1 / 3;
+      }
+      .g-item {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #ddd2bb;
+        border: 1px solid var(--line);
+      }
+      .g-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .g-item:hover img {
+        transform: scale(1.06);
+      }
+      .g-item .g-tag {
+        position: absolute;
+        bottom: 14px;
+        left: 14px;
+        background: rgba(28, 23, 20, 0.72);
+        color: #fff;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        backdrop-filter: blur(4px);
+      }
+      @media (max-width: 760px) {
+        .gallery-grid {
+          grid-template-columns: 1fr;
+          grid-template-rows: unset;
+          height: auto;
+        }
+        .gallery-grid .g1 {
+          grid-row: auto;
+        }
+        .g-item {
+          height: 280px;
+        }
+      }
+
+      /* ---------- WHY ECO ---------- */
+      .eco {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .eco-visual {
+        background: linear-gradient(
+          160deg,
+          var(--sage) 0%,
+          var(--sage-deep) 100%
+        );
+        border-radius: 32px;
+        padding: 50px;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+        min-height: 380px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .eco-visual::after {
+        content: "";
+        position: absolute;
+        right: -40px;
+        bottom: -40px;
+        width: 220px;
+        height: 220px;
+        border: 2px solid rgba(255, 255, 255, 0.18);
+        border-radius: 50%;
+      }
+      .eco-visual h3 {
+        font-family: var(--serif);
+        font-size: 1.7rem;
+        margin-bottom: 14px;
+      }
+      .eco-list {
+        list-style: none;
+      }
+      .eco-list li {
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        gap: 12px;
+        font-size: 0.98rem;
+        align-items: flex-start;
+      }
+      .eco-list li:last-child {
+        border-bottom: none;
+      }
+      .eco-list li::before {
+        content: "✓";
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .eco-copy h2 {
+        margin-bottom: 18px;
+      }
+      .eco-copy p {
+        color: var(--ink-soft);
+        font-size: 1.05rem;
+        margin-bottom: 16px;
+      }
+
+      @media (max-width: 860px) {
+        .eco {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ---------- TESTIMONIAL / FB CTA BAND ---------- */
+      .social-band {
+        background: var(--ink);
+        color: var(--paper);
+        border-radius: 32px;
+        padding: 54px 50px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+      .social-band h3 {
+        font-family: var(--serif);
+        font-size: 1.5rem;
+        max-width: 480px;
+      }
+      .social-band p {
+        color: rgba(244, 238, 225, 0.7);
+        margin-top: 8px;
+        max-width: 480px;
+      }
+      .fb-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--paper);
+        color: var(--ink);
+        padding: 14px 26px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .fb-btn:hover {
+        background: var(--clay);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      /* ---------- CONTACT ---------- */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 50px;
+      }
+      .contact-info-card {
+        background: var(--paper-warm);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 38px;
+      }
+      .contact-info-card h3 {
+        font-family: var(--serif);
+        font-size: 1.4rem;
+        margin-bottom: 6px;
+      }
+      .contact-info-card > p {
+        color: var(--ink-soft);
+        margin-bottom: 26px;
+        font-size: 0.95rem;
+      }
+      .info-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .info-row:last-of-type {
+        border-bottom: none;
+      }
+      .info-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--clay);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.05rem;
+      }
+      .info-row a,
+      .info-row span {
+        font-weight: 600;
+        font-size: 0.96rem;
+      }
+      .info-row a:hover {
+        color: var(--clay-deep);
+      }
+      .info-label {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        font-weight: 500;
+        margin-bottom: 2px;
+      }
+
+      .social-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 26px;
+      }
+      .social-circle {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--paper);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .social-circle:hover {
+        background: var(--clay);
+        transform: translateY(-3px);
+      }
+
+      form {
+        background: var(--paper-warm);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 38px;
+      }
+      form h3 {
+        font-family: var(--serif);
+        font-size: 1.4rem;
+        margin-bottom: 6px;
+      }
+      form > p.form-sub {
+        color: var(--ink-soft);
+        margin-bottom: 26px;
+        font-size: 0.95rem;
+      }
+
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      @media (max-width: 600px) {
+        .field-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .field label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .field input,
+      .field textarea,
+      .field select {
+        border: 1.5px solid var(--line);
+        background: #fff;
+        border-radius: 12px;
+        padding: 13px 15px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        color: var(--ink);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .field input:focus,
+      .field textarea:focus,
+      .field select:focus {
+        outline: none;
+        border-color: var(--clay);
+        box-shadow: 0 0 0 3px rgba(200, 116, 63, 0.15);
+      }
+      .field textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+
+      .submit-btn {
+        width: 100%;
+        background: var(--clay);
+        color: #fff;
+        padding: 16px;
+        border: none;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 1.02rem;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+        margin-top: 6px;
+      }
+      .submit-btn:hover {
+        background: var(--clay-deep);
+        transform: translateY(-2px);
+      }
+
+      .form-note {
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+        margin-top: 14px;
+        text-align: center;
+      }
+      .toast {
+        display: none;
+        background: var(--sage-deep);
+        color: #fff;
+        padding: 13px 18px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-top: 16px;
+        align-items: center;
+        gap: 10px;
+      }
+      .toast.show {
+        display: flex;
+      }
+
+      @media (max-width: 860px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ---------- FOOTER ---------- */
+      footer {
+        background: var(--near-black);
+        color: rgba(244, 238, 225, 0.65);
+        padding: 50px 0 30px;
+      }
+      .footer-grid {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 30px;
+        flex-wrap: wrap;
+        padding-bottom: 30px;
+        border-bottom: 1px solid rgba(244, 238, 225, 0.12);
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .footer-brand img {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--clay);
+      }
+      .footer-brand-name {
+        font-family: var(--serif);
+        font-weight: 700;
+        color: var(--paper);
+        font-size: 1.1rem;
+      }
+      .footer-tagline {
+        color: rgba(244, 238, 225, 0.55);
+        font-size: 0.88rem;
+        margin-top: 4px;
+        max-width: 280px;
+      }
+      .footer-links {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+      .footer-col h4 {
+        color: var(--paper);
+        font-size: 0.85rem;
+        margin-bottom: 14px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .footer-col a {
+        display: block;
+        color: rgba(244, 238, 225, 0.6);
+        font-size: 0.9rem;
+        margin-bottom: 9px;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--clay);
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 24px;
+        font-size: 0.82rem;
+        color: rgba(244, 238, 225, 0.45);
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      @media (max-width: 760px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero-sub {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .hero-features,
+        .hero-ctas {
+          justify-content: center;
+        }
+        .social-band {
+          flex-direction: column;
+          text-align: center;
+          justify-content: center;
+        }
+        .footer-grid {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--clay-deep);
+        outline-offset: 3px;
+      }
+    </style>
   </head>
   <body>
-    aqvar
+    <div class="grain"></div>
+
+    <header>
+      <nav class="nav">
+        <a href="#top" class="brand">
+          <img src="images/avatar.jpg" alt="AQ VAR ლოგო" />
+          <span class="brand-name">AQ <span>VAR</span></span>
+        </a>
+        <div class="nav-links" id="navLinks">
+          <a href="#how">როგორ მუშაობს</a>
+          <a href="#gallery">გალერეა</a>
+          <a href="#eco">ეკომეგობრული</a>
+          <a href="#contact">კონტაქტი</a>
+        </div>
+        <a href="#contact" class="nav-cta">შეკვეთა</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="მენიუ">
+          ☰
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="eyebrow">ხის • ეკომეგობრული • QR საკიდი</div>
+            <h1>თქვენი ძაღლისთვის,<br /><em>აქ ვარ.</em></h1>
+            <p class="hero-sub">
+              AQ VAR გიქმნით ინდივიდუალურ, ხისგან დამზადებულ QR საკიდს —
+              დასკანერეთ და წამებში მიიღეთ ყველა საჭირო ინფორმაცია თქვენი ძაღლის
+              შესახებ.
+            </p>
+
+            <div class="hero-features">
+              <div class="feat-chip">
+                <span class="dot"></span>100% ეკომეგობრული
+              </div>
+              <div class="feat-chip">
+                <span class="dot"></span>მსუბუქი &amp; კომპაქტური
+              </div>
+              <div class="feat-chip">
+                <span class="dot"></span>ინდივიდუალური დიზაინი
+              </div>
+            </div>
+
+            <div class="hero-ctas">
+              <a href="#contact" class="btn-primary">შეკვეთის გაკეთება</a>
+              <a href="#how" class="btn-secondary">როგორ მუშაობს</a>
+            </div>
+          </div>
+
+          <div class="tag-stage">
+            <div class="tag-rope"></div>
+            <div
+              class="tag"
+              id="petTag"
+              role="button"
+              tabindex="0"
+              aria-label="დააწექით ან დააჭირეთ Enter-ს მაგალითის სანახავად"
+            >
+              <div class="tag-face tag-front">
+                <div class="tag-hole"></div>
+                <div class="tag-qr" aria-hidden="true">
+                  <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="60" height="60" fill="#fdf8ef" />
+                    <!-- top-left finder -->
+                    <rect x="2" y="2" width="16" height="16" fill="#2a1c12" />
+                    <rect x="5" y="5" width="10" height="10" fill="#fdf8ef" />
+                    <rect x="7" y="7" width="6" height="6" fill="#2a1c12" />
+                    <!-- top-right finder -->
+                    <rect x="42" y="2" width="16" height="16" fill="#2a1c12" />
+                    <rect x="45" y="5" width="10" height="10" fill="#fdf8ef" />
+                    <rect x="47" y="7" width="6" height="6" fill="#2a1c12" />
+                    <!-- bottom-left finder -->
+                    <rect x="2" y="42" width="16" height="16" fill="#2a1c12" />
+                    <rect x="5" y="45" width="10" height="10" fill="#fdf8ef" />
+                    <rect x="7" y="47" width="6" height="6" fill="#2a1c12" />
+                    <!-- scattered data modules -->
+                    <rect x="22" y="4" width="4" height="4" fill="#2a1c12" />
+                    <rect x="30" y="4" width="4" height="4" fill="#2a1c12" />
+                    <rect x="22" y="12" width="4" height="4" fill="#2a1c12" />
+                    <rect x="36" y="12" width="4" height="4" fill="#2a1c12" />
+                    <rect x="24" y="22" width="4" height="4" fill="#2a1c12" />
+                    <rect x="32" y="22" width="4" height="4" fill="#2a1c12" />
+                    <rect x="40" y="22" width="4" height="4" fill="#2a1c12" />
+                    <rect x="2" y="24" width="4" height="4" fill="#2a1c12" />
+                    <rect x="10" y="24" width="4" height="4" fill="#2a1c12" />
+                    <rect x="48" y="24" width="4" height="4" fill="#2a1c12" />
+                    <rect x="54" y="28" width="4" height="4" fill="#2a1c12" />
+                    <rect x="22" y="30" width="4" height="4" fill="#2a1c12" />
+                    <rect x="30" y="30" width="4" height="4" fill="#2a1c12" />
+                    <rect x="38" y="34" width="4" height="4" fill="#2a1c12" />
+                    <rect x="2" y="36" width="4" height="4" fill="#2a1c12" />
+                    <rect x="14" y="36" width="4" height="4" fill="#2a1c12" />
+                    <rect x="22" y="40" width="4" height="4" fill="#2a1c12" />
+                    <rect x="46" y="36" width="4" height="4" fill="#2a1c12" />
+                    <rect x="54" y="40" width="4" height="4" fill="#2a1c12" />
+                    <rect x="24" y="48" width="4" height="4" fill="#2a1c12" />
+                    <rect x="32" y="48" width="4" height="4" fill="#2a1c12" />
+                    <rect x="40" y="48" width="4" height="4" fill="#2a1c12" />
+                    <rect x="48" y="48" width="4" height="4" fill="#2a1c12" />
+                    <rect x="24" y="54" width="4" height="4" fill="#2a1c12" />
+                    <rect x="36" y="54" width="4" height="4" fill="#2a1c12" />
+                    <rect x="44" y="54" width="4" height="4" fill="#2a1c12" />
+                  </svg>
+                </div>
+                <div class="tag-label">AQ VAR</div>
+                <div class="tag-hint">დააწექით სკანირებისთვის</div>
+              </div>
+              <div class="tag-face tag-back">
+                <div class="tag-back-title">🐾 ბადრი</div>
+                <div class="tag-back-row">
+                  <span>ჯიში</span><b>ლაბრადორი</b>
+                </div>
+                <div class="tag-back-row">
+                  <span>ალერგია</span><b>ქათამი</b>
+                </div>
+                <div class="tag-back-row">
+                  <span>საკვები</span><b>2x დღეში</b>
+                </div>
+                <div class="tag-back-row">
+                  <span>მეპატრონე</span><b>+995 5XX XX XX XX</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="tag-caption">
+          ↑ ეს არის სკანირების მაგალითი — დააწექით საკიდს
+        </p>
+      </section>
+
+      <!-- MOTTO -->
+      <div class="motto">
+        <div class="wrap">
+          <p>„აქ ვარ — <span class="glow">რადგან</span> უპირობოდ იმსახურებ.“</p>
+        </div>
+      </div>
+
+      <!-- HOW IT WORKS -->
+      <section id="how">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">პროცესი</div>
+            <h2>სამი ნაბიჯი — და თქვენი ძაღლი დაცულია</h2>
+            <p>
+              მარტივი, სანდო და სწრაფი გზა, რომ ნებისმიერმა, ვინც თქვენს ძაღლს
+              იპოვის, იცოდეს როგორ დაგეხმაროთ.
+            </p>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-tag-icon">①</div>
+              <h3>შეუკვეთეთ საკიდი</h3>
+              <p>
+                მოგვწერეთ კონტაქტში — შეარჩევთ დიზაინს და გვაცნობებთ ძაღლის
+                ინფორმაციას.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step-tag-icon">②</div>
+              <h3>დაამაგრეთ საყელურზე</h3>
+              <p>
+                მსუბუქი, ხისგან დამზადებული საკიდი მარტივად ემაგრება ნებისმიერ
+                საყელურს.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step-tag-icon">③</div>
+              <h3>დასკანერეთ &amp; გაიგეთ</h3>
+              <p>
+                ნებისმიერმა ტელეფონით სკანირებამ წამებში გამოაჩენს ძაღლის
+                შესახებ საჭირო ინფორმაციას.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="gallery-band" id="gallery">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">ჩვენი საკიდები</div>
+            <h2>ნამდვილი ძაღლები, ნამდვილი საკიდები</h2>
+            <p>
+              გადახედეთ ჩვენს ბოლო ნამუშევრებს — თითოეული საკიდი ინდივიდუალურად
+              მზადდება.
+            </p>
+          </div>
+
+          <div class="gallery-grid">
+            <div class="g-item g1">
+              <img
+                src="images/post-1.jpg"
+                alt="AQ VAR QR საკიდი ძაღლის საყელურზე"
+              />
+              <span class="g-tag">საყელურზე დამაგრებული</span>
+            </div>
+            <div class="g-item">
+              <img
+                src="images/post-2.jpg"
+                alt="AQ VAR ხის QR საკიდის დიზაინი"
+              />
+              <span class="g-tag">ხის დიზაინი</span>
+            </div>
+            <div class="g-item">
+              <img
+                src="images/post-3.jpg"
+                alt="AQ VAR საკიდის ნამუშევარი ძაღლთან"
+              />
+              <span class="g-tag">ჩვენი ნამუშევარი</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ECO -->
+      <section id="eco">
+        <div class="wrap eco">
+          <div class="eco-copy">
+            <div class="eyebrow">რატომ AQ VAR</div>
+            <h2>ბუნებისთვის მსუბუქი, თქვენი ძაღლისთვის — საიმედო</h2>
+            <p>
+              ჩვენი საკიდები მზადდება ხისგან — გამძლე, ეკომეგობრული მასალისგან,
+              რომელიც არც გარემოს ავნებს და არც თქვენს ძაღლს დააწვება.
+            </p>
+            <p>
+              თითოეული საკიდი ინდივიდუალურად იქმნება — თქვენი ძაღლის ხასიათის,
+              ფერისა და საჭიროებების მიხედვით.
+            </p>
+          </div>
+          <div class="eco-visual">
+            <h3>100% ეკომეგობრული</h3>
+            <ul class="eco-list">
+              <li>ხისგან დამზადებული, გარემოსთვის უსაფრთხო მასალა</li>
+              <li>მსუბუქი — არ წონავს და არ აწუხებს ძაღლს</li>
+              <li>კომპაქტური ზომა, ნებისმიერ საყელურზე</li>
+              <li>
+                QR კოდი წვდომადია ნებისმიერი სმარტფონით, აპლიკაციის გარეშე
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FB CTA -->
+      <section>
+        <div class="wrap">
+          <div class="social-band">
+            <div>
+              <h3>გვადევნეთ Facebook-ზე</h3>
+              <p>
+                გადახედეთ ჩვენს ნამუშევრებს, შეკვეთის პროცესს და კმაყოფილი
+                ძაღლების ფოტოებს.
+              </p>
+            </div>
+            <a
+              href="https://www.facebook.com/profile.php?id=61574386965344"
+              target="_blank"
+              rel="noopener"
+              class="fb-btn"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.87h2.78l-.45 2.91h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94Z"
+                />
+              </svg>
+              Facebook გვერდი
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">კონტაქტი</div>
+            <h2>შეუკვეთეთ თქვენი ძაღლის საკიდი</h2>
+            <p>
+              მოგვწერეთ ფორმით ან პირდაპირ Facebook-ზე — დაგიკავშირდებით უმოკლეს
+              დროში.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-info-card">
+              <h3>დაგვიკავშირდით</h3>
+              <p>
+                შეკვეთისთვის ან კითხვებისთვის გამოგვყევით ნებისმიერი ხერხით.
+              </p>
+
+              <div class="info-row">
+                <div class="info-icon">📘</div>
+                <div>
+                  <span class="info-label">Facebook</span>
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61574386965344"
+                    target="_blank"
+                    rel="noopener"
+                    >AQ VAR გვერდი</a
+                  >
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon">✉️</div>
+                <div>
+                  <span class="info-label">ელ. ფოსტა</span>
+                  <a href="mailto:info@aqvar.ge">info@aqvar.ge</a>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon">📍</div>
+                <div>
+                  <span class="info-label">მდებარეობა</span>
+                  <span>თბილისი, საქართველო</span>
+                </div>
+              </div>
+
+              <div class="social-row">
+                <a
+                  class="social-circle"
+                  href="https://www.facebook.com/profile.php?id=61574386965344"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Facebook"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.87h2.78l-.45 2.91h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94Z"
+                    />
+                  </svg>
+                </a>
+                <a
+                  class="social-circle"
+                  href="mailto:info@aqvar.ge"
+                  aria-label="Email"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M4 4h16v16H4z" opacity="0" />
+                    <path
+                      d="M3 6l9 7 9-7M3 6h18v12H3z"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <form id="orderForm" novalidate>
+              <h3>შეკვეთის ფორმა</h3>
+              <p class="form-sub">
+                შეავსეთ ფორმა და გამოგვიგზავნეთ — დეტალებზე დაგიკავშირდებით.
+              </p>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="ownerName">თქვენი სახელი</label>
+                  <input
+                    type="text"
+                    id="ownerName"
+                    name="ownerName"
+                    placeholder="სახელი გვარი"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="phone">ტელეფონი</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="+995 5XX XX XX XX"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="petName">ძაღლის სახელი</label>
+                  <input
+                    type="text"
+                    id="petName"
+                    name="petName"
+                    placeholder="მაგ. ბადრი"
+                  />
+                </div>
+                <div class="field">
+                  <label for="breed">ჯიში</label>
+                  <input
+                    type="text"
+                    id="breed"
+                    name="breed"
+                    placeholder="მაგ. ლაბრადორი"
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="message"
+                  >დამატებითი ინფორმაცია (ალერგია, საკვები და სხვა)</label
+                >
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="მაგ. ალერგია ქათამზე, საკვები 2x დღეში..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                შეკვეთის გაგზავნა
+              </button>
+              <p class="form-note">
+                გაგზავნის შემდეგ დაგიკავშირდებით Facebook-ით ან ტელეფონით.
+              </p>
+              <div class="toast" id="formToast">
+                ✓ მადლობა! თქვენი შეკვეთა მიღებულია.
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img src="images/avatar.jpg" alt="AQ VAR ლოგო" />
+              <div class="footer-brand-name">AQ VAR</div>
+            </div>
+            <p class="footer-tagline">
+              აქ ვარ — რადგან უპირობოდ იმსახურებ. ეკომეგობრული QR საკიდი თქვენი
+              ძაღლისთვის.
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <div class="footer-col">
+              <h4>გვერდი</h4>
+              <a href="#how">როგორ მუშაობს</a>
+              <a href="#gallery">გალერეა</a>
+              <a href="#eco">ეკომეგობრული</a>
+            </div>
+            <div class="footer-col">
+              <h4>კონტაქტი</h4>
+              <a
+                href="https://www.facebook.com/profile.php?id=61574386965344"
+                target="_blank"
+                rel="noopener"
+                >Facebook</a
+              >
+              <a href="mailto:info@aqvar.ge">info@aqvar.ge</a>
+              <a href="#contact">შეკვეთა</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 AQ VAR. ყველა უფლება დაცულია.</span>
+          <span>დამზადებულია სიყვარულით 🐾 თბილისი, საქართველო</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // mobile nav toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      menuToggle.addEventListener("click", () =>
+        navLinks.classList.toggle("open"),
+      );
+      navLinks
+        .querySelectorAll("a")
+        .forEach((a) =>
+          a.addEventListener("click", () => navLinks.classList.remove("open")),
+        );
+
+      // tag flip interaction
+      const tag = document.getElementById("petTag");
+      function toggleTag() {
+        tag.classList.toggle("flipped");
+      }
+      tag.addEventListener("click", toggleTag);
+      tag.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleTag();
+        }
+      });
+
+      // contact form (front-end only — no backend wired up)
+      const form = document.getElementById("orderForm");
+      const toast = document.getElementById("formToast");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        toast.classList.add("show");
+        form.reset();
+        setTimeout(() => toast.classList.remove("show"), 6000);
+      });
+    </script>
   </body>
 </html>
