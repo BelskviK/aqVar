@@ -25,7 +25,7 @@ window.AQVAR_I18N = {
     "nav.langSelect": "ენის არჩევა",
 
     "hero.eyebrow": "ხის • ეკომეგობრული • QR საკიდი",
-    "hero.h1": 'თქვენი ძაღლისთვის,<br /><em>აქ ვარ.</em>',
+    "hero.h1": "თქვენი ძაღლისთვის,<br /><em>აქ ვარ.</em>",
     "hero.sub":
       "AQ VAR გიქმნით ინდივიდუალურ, ხისგან დამზადებულ QR საკიდს — დასკანერეთ და წამებში მიიღეთ ყველა საჭირო ინფორმაცია თქვენი ძაღლის შესახებ.",
     "hero.feat1": "100% ეკომეგობრული",
@@ -38,7 +38,7 @@ window.AQVAR_I18N = {
     "tag.aria": "დააწექით ან დააჭირეთ Enter-ს მაგალითის სანახავად",
     "tag.hint": "დააწექით სკანირებისთვის",
     "tag.caption": "↑ ეს არის სკანირების მაგალითი — დააწექით საკიდს",
-    "tag.back.title": "🐾 ბადრი",
+    "tag.back.title": "🐾 რობიკო",
     "tag.back.breed.label": "ჯიში",
     "tag.back.breed.value": "ლაბრადორი",
     "tag.back.allergy.label": "ალერგია",
@@ -115,7 +115,8 @@ window.AQVAR_I18N = {
     "contact.sub":
       "მოგვწერეთ ფორმით ან პირდაპირ Facebook-ზე — დაგიკავშირდებით უმოკლეს დროში.",
     "contact.info.h3": "დაგვიკავშირდით",
-    "contact.info.p": "შეკვეთისთვის ან კითხვებისთვის გამოგვყევით ნებისმიერი ხერხით.",
+    "contact.info.p":
+      "შეკვეთისთვის ან კითხვებისთვის გამოგვყევით ნებისმიერი ხერხით.",
     "contact.info.fb.label": "Facebook",
     "contact.info.fb.value": "AQ VAR გვერდი",
     "contact.info.email.label": "ელ. ფოსტა",
@@ -138,7 +139,8 @@ window.AQVAR_I18N = {
     "form.submit.loading": "იგზავნება...",
     "form.note": "გაგზავნის შემდეგ დაგიკავშირდებით Facebook-ით ან ტელეფონით.",
     "form.toast.success": "✓ მადლობა! თქვენი შეკვეთა მიღებულია.",
-    "form.toast.error": "⚠ ვერ გაიგზავნა — სცადეთ თავიდან ან მოგვწერეთ Facebook-ზე.",
+    "form.toast.error":
+      "⚠ ვერ გაიგზავნა — სცადეთ თავიდან ან მოგვწერეთ Facebook-ზე.",
     "form.toast.notconfigured":
       "⚠ ფორმა ჯერ არ არის აქტიური — მოგვწერეთ Facebook-ზე პირდაპირ.",
 
@@ -165,7 +167,7 @@ window.AQVAR_I18N = {
     "nav.langSelect": "Select language",
 
     "hero.eyebrow": "Wooden • Eco-friendly • QR Tag",
-    "hero.h1": 'For your dog,<br /><em>I am here.</em>',
+    "hero.h1": "For your dog,<br /><em>I am here.</em>",
     "hero.sub":
       "AQ VAR makes a custom, handmade wooden QR tag for your dog — scan it and get all the essential information in seconds.",
     "hero.feat1": "100% eco-friendly",
@@ -205,8 +207,7 @@ window.AQVAR_I18N = {
 
     "gallery.eyebrow": "Our tags",
     "gallery.h2": "Real dogs, real tags",
-    "gallery.sub":
-      "Browse our latest work — every tag is made individually.",
+    "gallery.sub": "Browse our latest work — every tag is made individually.",
     "gallery.slide.product1.title": "Add a product photo",
     "gallery.slide.product2.title": "Add a product photo",
     "gallery.slide.post1.tag": "From our page",
@@ -262,7 +263,8 @@ window.AQVAR_I18N = {
     "contact.info.location.value": "Tbilisi, Georgia",
 
     "form.h3": "Order form",
-    "form.sub": "Fill in the form and send it — we'll contact you about the details.",
+    "form.sub":
+      "Fill in the form and send it — we'll contact you about the details.",
     "form.name.label": "Your name",
     "form.name.placeholder": "Full name",
     "form.phone.label": "Phone",
@@ -277,7 +279,8 @@ window.AQVAR_I18N = {
     "form.submit.loading": "Sending...",
     "form.note": "After sending, we'll contact you via Facebook or phone.",
     "form.toast.success": "✓ Thank you! Your order has been received.",
-    "form.toast.error": "⚠ Couldn't send — please try again or message us on Facebook.",
+    "form.toast.error":
+      "⚠ Couldn't send — please try again or message us on Facebook.",
     "form.toast.notconfigured":
       "⚠ The form isn't active yet — please message us directly on Facebook.",
 
@@ -304,7 +307,7 @@ window.AQVAR_I18N = {
     "nav.langSelect": "Выбор языка",
 
     "hero.eyebrow": "Деревянный • Экологичный • QR-брелок",
-    "hero.h1": 'Для вашей собаки,<br /><em>я здесь.</em>',
+    "hero.h1": "Для вашей собаки,<br /><em>я здесь.</em>",
     "hero.sub":
       "AQ VAR создаёт индивидуальный деревянный QR-брелок для вашей собаки — отсканируйте и за секунды получите всю нужную информацию.",
     "hero.feat1": "100% экологично",
@@ -337,7 +340,8 @@ window.AQVAR_I18N = {
     "how.step1.desc":
       "Напишите нам — выберите дизайн и укажите информацию о собаке.",
     "how.step2.title": "Прикрепите на ошейник",
-    "how.step2.desc": "Лёгкий деревянный брелок легко крепится на любой ошейник.",
+    "how.step2.desc":
+      "Лёгкий деревянный брелок легко крепится на любой ошейник.",
     "how.step3.title": "Отсканируйте и узнайте",
     "how.step3.desc":
       "Любой телефон за секунды покажет всю необходимую информацию о собаке.",
@@ -402,7 +406,8 @@ window.AQVAR_I18N = {
     "contact.info.location.value": "Тбилиси, Грузия",
 
     "form.h3": "Форма заказа",
-    "form.sub": "Заполните форму и отправьте — мы свяжемся с вами по поводу деталей.",
+    "form.sub":
+      "Заполните форму и отправьте — мы свяжемся с вами по поводу деталей.",
     "form.name.label": "Ваше имя",
     "form.name.placeholder": "Имя и фамилия",
     "form.phone.label": "Телефон",
@@ -411,11 +416,14 @@ window.AQVAR_I18N = {
     "form.pet.placeholder": "напр. Бадри",
     "form.breed.label": "Порода",
     "form.breed.placeholder": "напр. Лабрадор",
-    "form.message.label": "Дополнительная информация (аллергии, питание и т.д.)",
-    "form.message.placeholder": "напр. аллергия на курицу, кормление 2 раза в день...",
+    "form.message.label":
+      "Дополнительная информация (аллергии, питание и т.д.)",
+    "form.message.placeholder":
+      "напр. аллергия на курицу, кормление 2 раза в день...",
     "form.submit": "Отправить заказ",
     "form.submit.loading": "Отправка...",
-    "form.note": "После отправки мы свяжемся с вами через Facebook или по телефону.",
+    "form.note":
+      "После отправки мы свяжемся с вами через Facebook или по телефону.",
     "form.toast.success": "✓ Спасибо! Ваш заказ получен.",
     "form.toast.error":
       "⚠ Не удалось отправить — попробуйте снова или напишите нам в Facebook.",
