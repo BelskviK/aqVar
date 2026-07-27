@@ -1,0 +1,148 @@
+/* ==========================================================================
+   BLOG PAGE — Timeline / story cards
+   A connected vertical line with a paw marker per post, cards styled
+   like the homepage's "how it works" steps for brand consistency.
+   Photo-less posts simply drop the thumbnail — the marker + card
+   already carries enough visual weight on its own.
+   ========================================================================== */
+
+.wrap-narrow {
+  max-width: 760px;
+}
+
+.blog-hero {
+  padding: 70px 0 40px;
+  text-align: center;
+}
+.blog-hero .eyebrow {
+  justify-content: center;
+}
+.blog-hero h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--ink);
+  max-width: 720px;
+  margin: 0 auto 16px;
+}
+.blog-hero h1 em {
+  font-style: normal;
+  color: var(--clay-deep);
+}
+.blog-hero-sub {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.posts-timeline {
+  position: relative;
+  padding-left: 50px;
+  padding-bottom: 60px;
+}
+.posts-timeline::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--line);
+}
+
+.post-card {
+  position: relative;
+  background: var(--paper-warm);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 26px 26px 26px 26px;
+  margin-bottom: 28px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.post-card::before {
+  content: "🐾";
+  position: absolute;
+  left: -50px;
+  top: 22px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--clay);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 2px var(--line);
+}
+
+.post-body {
+  flex: 1;
+  order: 1;
+}
+.post-photo {
+  order: 2;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ddd2bb;
+}
+.post-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.post-photo-placeholder,
+.post-card.no-photo .post-photo {
+  display: none;
+}
+
+.post-category {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--clay-deep);
+  margin-bottom: 8px;
+}
+.post-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.post-text {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 560px) {
+  .post-card {
+    flex-direction: column;
+  }
+  .post-photo {
+    order: 0;
+    width: 100%;
+    height: 160px;
+  }
+}
+
+/* This page's header only has a single "back home" link, not the
+   full mobile menu — keep it visible instead of letting the base
+   stylesheet's menu-toggle-dependent hiding rule apply here. */
+@media (max-width: 760px) {
+  .nav-links {
+    display: flex;
+  }
+}
